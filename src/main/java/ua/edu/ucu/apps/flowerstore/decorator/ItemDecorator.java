@@ -7,8 +7,22 @@ import ua.edu.ucu.apps.flowerstore.store.Item;
  * price and description (see the diagram in the README).
  */
 public abstract class ItemDecorator implements Item {
+    private final Item item;
 
     protected ItemDecorator(Item item) {
-        // TODO
+        if (item == null) {
+            throw new IllegalArgumentException("item must not be null");
+        }
+        this.item = item;
+    }
+
+    @Override
+    public double getPrice() {
+        return item.getPrice();
+    }
+
+    @Override
+    public String getDescription() {
+        return item.getDescription();
     }
 }
